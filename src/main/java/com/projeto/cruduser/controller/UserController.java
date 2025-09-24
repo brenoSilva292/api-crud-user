@@ -30,7 +30,7 @@ public class UserController {
         return userRepository.findById(id).orElse(null);
     }
 
-    @GetMapping("/{id}")
+    @PutMapping("/{id}")
     public User updateUser(@PathVariable UUID id, @RequestBody User userUpdated) {
     return userRepository.findById(id).map(user -> {
         user.setName(userUpdated.getName());
